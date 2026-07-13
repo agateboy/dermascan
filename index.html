@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Klasifikasi Penyakit Kulit</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.all.min.js"></script>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="card upload-card">
+            <h2>Dermascan</h2>
+            <img src="https://cdn1-production-images-kly.akamaized.net/RTytjR7aBQvVk3cOKgP0lEaUA98=/1200x675/smart/filters:quality(75):strip_icc():format(jpeg)/kly-media-production/medias/5043275/original/020582900_1733817738-1733754397705_fungsi-termometer-laboratorium.jpg" alt="Upload Header" class="card-image" />
+            <p>Upload gambar lesi kulit (JPG, JPEG, PNG) untuk diprediksi.</p>
+
+            <form id="upload-form">
+                <input type="file" name="file" id="file-upload" accept="image/*" required />
+
+                <label for="file-upload" class="custom-file-upload">
+                    Unggah Gambar
+                </label>
+
+                <span id="file-name">Tidak ada file yang dipilih</span>
+
+                <button type="submit" class="analyze-btn" id="analyze-btn">Analisis Gambar</button>
+
+                <div id="error-msg" class="error" style="display: none;"></div>
+                <div id="loading-msg" class="loading" style="display: none;">Menganalisis gambar...</div>
+            </form>
+        </div>
+
+        <div class="card result-card" id="result-card">
+            <h2>Prediction Result</h2>
+
+            <h3>Gambar yang Dianalisis:</h3>
+            <img id="result-image" src="" alt="Uploaded Image" />
+
+            <div class="result-top">
+                <h3>Hasil Prediksi Utama:</h3>
+                <p>Jenis Penyakit: <span class="label" id="predicted-label">-</span></p>
+                <p>Tingkat Kepercayaan: <strong id="confidence-score">0%</strong></p>
+            </div>
+
+            <div class="recommendation-box">
+                <h4>Rekomendasi Perawatan & Penanggulangan</h4>
+                <p id="recommendation-text">-</p>
+            </div>
+
+            <div class="disclaimer">
+                ⚠️ <strong>Disclaimer:</strong> Hasil prediksi ini hanya untuk referensi informatif.
+                Diagnosis penyakit kulit yang akurat harus dilakukan oleh dokter kulit profesional.
+                Jangan mengandalkan hasil prediksi ini sebagai satu-satunya acuan untuk pengambilan keputusan medis.
+                Selalu konsultasikan dengan profesional kesehatan untuk diagnosis dan perawatan yang tepat.
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
