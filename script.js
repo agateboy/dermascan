@@ -205,6 +205,38 @@ function hideLoading() {
     document.getElementById('analyze-btn').disabled = false;
 }
 
+function displayAllPredictions(predictions) {
+    const predictionsContainer = document.getElementById('all-predictions');
+    predictionsContainer.innerHTML = '';
+    
+    // Sort predictions by confidence (highest first)
+    const sortedPredictions = Object.entries(predictions)
+        .sort(([, a], [, b]) => b - a);
+    const topThreePredictions = sortedPredictions.slice(0, 3);
+    
+    topThreePredictions.forEach(([className, confidence], index) => {
+        const percentage = (confidence * 100).toFixed(2);
+        const fullName = FULL_CLASS_NAMES[className] || className;
+        
+        const predictionItem = document.createElement('div');
+        predictionItem.style.marginBottom = '10px';
+        predictionItem.style.padding = '8px';
+        predictionItem.style.backgroundColor = '#f5f5f5';
+        predictionItem.style.borderRadius = '4px';
+        
+        predictionItem.innerHTML = `
+            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                <strong>${index + 1}. ${fullName}</strong>
+                <span style="color: #0066cc; font-weight: bold;">${percentage}%</span>
+            </div>
+            <div style="background-color: #e0e0e0; height: 20px; border-radius: 4px; overflow: hidden;">
+                <div style="background-color: #0066cc; height: 100%; width: ${percentage}%; transition: width 0.3s;"></div>
+            </div>
+        `;
+        predictionsContainer.appendChild(predictionItem);
+    });
+}
+
 function displayResults(file, predictions) {
     const topLabel = Object.keys(predictions).reduce((a, b) => (predictions[a] > predictions[b] ? a : b));
     const topConfidence = (predictions[topLabel] * 100).toFixed(2);
@@ -215,6 +247,10 @@ function displayResults(file, predictions) {
     document.getElementById('predicted-label').textContent = fullLabel;
     document.getElementById('confidence-score').textContent = `${topConfidence}%`;
     document.getElementById('recommendation-text').innerHTML = recommendation;
+    
+    // Display all predictions with visualization
+    displayAllPredictions(predictions);
+    
     document.getElementById('result-card').classList.add('show');
 }
 
